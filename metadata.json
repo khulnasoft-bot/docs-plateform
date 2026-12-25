@@ -1,0 +1,6 @@
+{
+  "name": "eve Docs",
+  "description": "Interactive clone documentation site for eve with filesystem explorer, live search, benchmarks, and automated GitHub Pages deployment via GitHub Actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

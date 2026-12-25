@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom subtle scrollbars for sidebars and code blocks */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Smooth focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #ededed;
+}
+
+/* Subtle syntax highlighting token palette */
+.tok-kw {
+  color: #8b2fc9;
+}
+.dark .tok-kw {
+  color: #c792ea;
+}
+
+.tok-str {
+  color: #0b7a4b;
+}
+.dark .tok-str {
+  color: #7cd4a8;
+}
+
+.tok-fn {
+  color: #1d4ed8;
+}
+.dark .tok-fn {
+  color: #82aaff;
+}
+
+.tok-type {
+  color: #b45309;
+}
+.dark .tok-type {
+  color: #ffcb6b;
+}
+
+.tok-cm {
+  color: #737373;
+  font-style: italic;
+}
+.dark .tok-cm {
+  color: #8a8a8a;
+}
+
+.tok-num {
+  color: #be123c;
+}
+.dark .tok-num {
+  color: #f78c6c;
+}
+
+.tok-prop {
+  color: #0f172a;
+}
+.dark .tok-prop {
+  color: #e2e8f0;
+}
+
+.tok-punct {
+  color: #525252;
+}
+.dark .tok-punct {
+  color: #a3a3a3;
+}
+
+.tok-yaml-key {
+  color: #1d4ed8;
+}
+.dark .tok-yaml-key {
+  color: #7dd3fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
