@@ -9,7 +9,7 @@ import { CodeBlock } from './CodeBlock';
 
 export function WorkflowGenerator() {
   const [config, setConfig] = useState<WorkflowConfig>({
-    repoName: 'eve-docs',
+    repoName: 'udr-docs',
     branch: 'main',
     nodeVersion: '22',
     packageManager: 'npm',
@@ -52,7 +52,7 @@ export function WorkflowGenerator() {
               type="text"
               value={config.repoName}
               onChange={(e) => setConfig((prev) => ({ ...prev, repoName: e.target.value }))}
-              placeholder="eve-docs"
+              placeholder="udr-docs"
               className="mt-1.5 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-sm text-neutral-950 focus:border-neutral-400 focus:outline-none dark:border-neutral-800 dark:bg-[#171717] dark:text-neutral-100"
             />
           </div>
@@ -214,7 +214,7 @@ export function WorkflowGenerator() {
             <span className="pb-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
               {config.customDomain.trim()
                 ? `https://${config.customDomain.trim()}`
-                : `https://<user>.github.io/${config.repoName.trim() || 'eve-docs'}/`}
+                : `https://<user>.github.io/${config.repoName.trim() || 'udr-docs'}/`}
             </span>
           </div>
 

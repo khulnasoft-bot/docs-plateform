@@ -1,9 +1,13 @@
-export type TopRoute = 'overview' | 'docs' | 'integrations' | 'benchmarks' | 'deploy';
+export type TopRoute = 'overview' | 'docs' | 'rest-api' | 'cli' | 'integrations' | 'benchmarks' | 'deploy';
 
 export interface ParsedRoute {
   view: TopRoute;
   docSlug: string;
   sectionId: string;
+  apiCategory?: string;
+  apiEndpointId?: string;
+  apiPage?: 'overview' | 'getting-started' | 'errors' | 'sdk';
+  cliCommand?: string;
 }
 
 export interface SearchableDocItem {
@@ -56,6 +60,27 @@ export function parseHashRoute(hash: string): ParsedRoute {
     const docSlug = segments.slice(1).join('/') || 'getting-started';
     return { view: 'docs', docSlug, sectionId: sectionPart };
   }
+  if (head === 'rest-api') {
+    const second = segments[1] || '';
+    const third = segments[2] || '';
+    if (!second) {
+      return { view: 'rest-api', docSlug: 'getting-started', sectionId: sectionPart, apiPage: 'overview' };
+    }
+    if (second === 'getting-started' || second === 'errors' || second === 'sdk') {
+      return { view: 'rest-api', docSlug: 'getting-started', sectionId: sectionPart, apiPage: second };
+    }
+    return {
+      view: 'rest-api',
+      docSlug: 'getting-started',
+      sectionId: sectionPart,
+      apiCategory: second,
+      apiEndpointId: third || undefined,
+    };
+  }
+  if (head === 'cli') {
+    const cliCommand = segments[1] || undefined;
+    return { view: 'cli', docSlug: 'getting-started', sectionId: sectionPart, cliCommand };
+  }
   if (head === 'integrations') {
     return { view: 'integrations', docSlug: 'getting-started', sectionId: sectionPart };
   }
@@ -78,6 +103,16 @@ export function formatHashRoute(view: TopRoute, docSlug?: string, sectionId?: st
     const slug = (docSlug || 'getting-started').replace(/^\/+/, '');
     return sectionId ? `#/docs/${slug}#${sectionId}` : `#/docs/${slug}`;
   }
+  if (view === 'rest-api') {
+    const sub = (docSlug || '').replace(/^\/+/, '');
+    const base = sub ? `#/rest-api/${sub}` : '#/rest-api';
+    return sectionId ? `${base}#${sectionId}` : base;
+  }
+  if (view === 'cli') {
+    const sub = (docSlug || '').replace(/^\/+/, '');
+    const base = sub ? `#/cli/${sub}` : '#/cli';
+    return sectionId ? `${base}#${sectionId}` : base;
+  }
   return sectionId ? `#/${view}#${sectionId}` : `#/${view}`;
 }
 
@@ -98,7 +133,7 @@ export function normalizeBasePath(repoName: string, useRelativeBase: boolean): s
  */
 export function generateGitHubPagesWorkflow(config: WorkflowConfig): string {
   const branch = config.branch.trim() || 'main';
-  const repoName = config.repoName.trim().replace(/^\/+|\/+$/g, '') || 'eve-docs';
+  const repoName = config.repoName.trim().replace(/^\/+|\/+$/g, '') || 'udr-docs';
   const basePathEnv = config.customDomain.trim()
     ? '/'
     : config.useRelativeBase
@@ -153,7 +188,7 @@ export function generateGitHubPagesWorkflow(config: WorkflowConfig): string {
     ? `\n    if: github.event_name != 'pull_request'`
     : '';
 
-  return `name: Deploy eve Docs to GitHub Pages
+  return `name: Deploy UDR Docs to GitHub Pages
 
 on:
   push:
@@ -215,7 +250,7 @@ export function generateViteConfigSnippet(config: WorkflowConfig): string {
     ? `'/'`
     : config.useRelativeBase
       ? `'./'`
-      : `'/${config.repoName.trim().replace(/^\/+|\/+$/g, '') || 'eve-docs'}/'`;
+      : `'/${config.repoName.trim().replace(/^\/+|\/+$/g, '') || 'udr-docs'}/'`;
 
   return `import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';

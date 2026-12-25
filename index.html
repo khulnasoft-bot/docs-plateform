@@ -3,24 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>eve Docs — Build production AI agents</title>
+    <title>UDR — Unified Document Representation | Docs, REST API &amp; Playground</title>
     <meta
       name="description"
-      content="Interactive clone documentation site for eve, the filesystem-first agent framework, ready for automated GitHub Pages deployment with GitHub Actions."
+      content="UDR (Unified Document Representation) developer portal combining filesystem document and agent documentation, an interactive REST API reference with live fetch and OpenAPI import, CLI simulator, and automated GitHub Pages deployment."
     />
-    <meta property="og:title" content="eve Docs — Build production AI agents" />
+    <meta property="og:title" content="UDR — Unified Document Representation | Docs, REST API & Playground" />
     <meta
       property="og:description"
-      content="Interactive clone documentation site for eve, the filesystem-first agent framework, ready for automated GitHub Pages deployment with GitHub Actions."
+      content="UDR (Unified Document Representation) developer portal combining filesystem document and agent documentation, an interactive REST API reference with live fetch and OpenAPI import, CLI simulator, and automated GitHub Pages deployment."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UDR — Unified Document Representation | Docs, REST API & Playground" />
+    <meta
+      name="twitter:description"
+      content="UDR (Unified Document Representation) developer portal combining filesystem document and agent documentation, an interactive REST API reference with live fetch and OpenAPI import, CLI simulator, and automated GitHub Pages deployment."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('udr_docs_theme_v1');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (saved === 'system' && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#fafafa] text-[#111111] antialiased selection:bg-[#111111] selection:text-[#fafafa] dark:bg-[#0a0a0a] dark:text-[#ededed] dark:selection:bg-[#ededed] dark:selection:text-[#0a0a0a]">
     <div id="root"></div>

@@ -53,13 +53,15 @@
 }
 
 /* Smooth focus rings for accessibility */
-:focus-visible {
-  outline: 2px solid #171717;
-  outline-offset: 2px;
-}
+@layer base {
+  :focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 2px;
+  }
 
-.dark :focus-visible {
-  outline-color: #ededed;
+  .dark :focus-visible {
+    outline-color: #ededed;
+  }
 }
 
 /* Subtle syntax highlighting token palette */

@@ -6,7 +6,7 @@ type SuiteFilter = 'All' | BenchmarkRow['suite'];
 
 export function BenchmarksPage() {
   const [suite, setSuite] = useState<SuiteFilter>('All');
-  const [sortBy, setSortBy] = useState<'task' | 'eveScore'>('eveScore');
+  const [sortBy, setSortBy] = useState<'task' | 'udrScore'>('udrScore');
   const [sortAsc, setSortAsc] = useState(false);
 
   const rows = useMemo(() => {
@@ -14,11 +14,11 @@ export function BenchmarksPage() {
     return [...filtered].sort((a, b) => {
       const factor = sortAsc ? 1 : -1;
       if (sortBy === 'task') return a.task.localeCompare(b.task) * factor;
-      return (a.eveScore - b.eveScore) * factor;
+      return (a.udrScore - b.udrScore) * factor;
     });
   }, [suite, sortBy, sortAsc]);
 
-  const toggleSort = (col: 'task' | 'eveScore') => {
+  const toggleSort = (col: 'task' | 'udrScore') => {
     if (sortBy === col) {
       setSortAsc((v) => !v);
     } else {
@@ -95,10 +95,10 @@ export function BenchmarksPage() {
               <th className="px-5 py-3 text-right text-xs font-medium text-neutral-600 dark:text-neutral-400">
                 <button
                   type="button"
-                  onClick={() => toggleSort('eveScore')}
+                  onClick={() => toggleSort('udrScore')}
                   className="inline-flex items-center gap-1.5 hover:text-neutral-950 dark:hover:text-white"
                 >
-                  <span>eve runtime</span>
+                  <span>UDR runtime</span>
                   <ArrowUpDown className="h-3.5 w-3.5" />
                 </button>
               </th>
@@ -109,8 +109,8 @@ export function BenchmarksPage() {
           </thead>
           <tbody className="divide-y divide-neutral-200/80 dark:divide-neutral-800">
             {rows.map((row) => {
-              const maxVal = Math.max(row.eveScore, row.statelessLoop, 100);
-              const eveWidth = Math.max(4, Math.round((row.eveScore / maxVal) * 100));
+              const maxVal = Math.max(row.udrScore, row.statelessLoop, 100);
+              const udrWidth = Math.max(4, Math.round((row.udrScore / maxVal) * 100));
               const loopWidth = Math.max(4, Math.round((row.statelessLoop / maxVal) * 100));
               return (
                 <tr
@@ -128,7 +128,7 @@ export function BenchmarksPage() {
                       <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800">
                         <div
                           className="h-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100"
-                          style={{ width: `${eveWidth}%` }}
+                          style={{ width: `${udrWidth}%` }}
                         />
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800">
@@ -140,7 +140,7 @@ export function BenchmarksPage() {
                     </div>
                   </td>
                   <td className="px-5 py-4 text-right font-mono text-sm font-medium tabular-nums text-neutral-950 dark:text-white">
-                    {row.eveScore}
+                    {row.udrScore}
                     {row.unit === 'ms' ? ' ms' : row.unit}
                   </td>
                   <td className="px-5 py-4 text-right font-mono text-sm tabular-nums text-neutral-500 dark:text-neutral-400">

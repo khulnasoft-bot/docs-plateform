@@ -1,6 +1,6 @@
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { TopRoute, formatHashRoute } from '../utils/docsUtils';
-import { EveLogo } from './EveLogo';
+import { UdrLogo } from './UdrLogo';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -76,6 +76,30 @@ export function Footer({ theme, onChangeTheme, onNavigate }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-neutral-600 dark:text-neutral-400">
               <li>
                 <a
+                  href={formatHashRoute('rest-api')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('rest-api');
+                  }}
+                  className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+                >
+                  REST API Reference
+                </a>
+              </li>
+              <li>
+                <a
+                  href={formatHashRoute('cli')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('cli');
+                  }}
+                  className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+                >
+                  CLI Reference
+                </a>
+              </li>
+              <li>
+                <a
                   href={formatHashRoute('integrations')}
                   onClick={(e) => {
                     e.preventDefault();
@@ -144,12 +168,12 @@ export function Footer({ theme, onChangeTheme, onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://eve.dev"
+                  href="https://udr.dev"
                   target="_blank"
                   rel="noreferrer"
                   className="transition-colors hover:text-neutral-950 dark:hover:text-white"
                 >
-                  Reference: eve.dev
+                  Reference: udr.dev
                 </a>
               </li>
             </ul>
@@ -158,9 +182,9 @@ export function Footer({ theme, onChangeTheme, onNavigate }: FooterProps) {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-neutral-200/80 pt-8 sm:flex-row sm:items-center dark:border-neutral-800/80">
           <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
-            <EveLogo className="h-3 w-auto text-neutral-900 dark:text-neutral-100" />
+            <UdrLogo className="h-3 w-auto text-neutral-900 dark:text-neutral-100" />
             <span aria-hidden="true">·</span>
-            <span>Interactive documentation clone ready for GitHub Pages</span>
+            <span>Unified Document Representation — Interactive portal ready for GitHub Pages</span>
           </div>
 
           <div

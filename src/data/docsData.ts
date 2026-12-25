@@ -47,6 +47,10 @@ export interface DocWorkflowWidgetBlock {
   type: 'workflow-widget';
 }
 
+export interface DocPlaygroundWidgetBlock {
+  type: 'playground-widget';
+}
+
 export type DocContentBlock =
   | DocParagraphBlock
   | DocListBlock
@@ -54,7 +58,8 @@ export type DocContentBlock =
   | DocTabsBlock
   | DocTableBlock
   | DocCalloutBlock
-  | DocWorkflowWidgetBlock;
+  | DocWorkflowWidgetBlock
+  | DocPlaygroundWidgetBlock;
 
 export interface DocSection {
   id: string;
@@ -86,6 +91,7 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
     label: 'Introduction',
     items: [
       { slug: 'getting-started', title: 'Getting Started' },
+      { slug: 'playground', title: 'API Playground' },
       { slug: 'use-cases', title: 'Use Cases' },
       { slug: 'concepts/project-structure', title: 'Project Structure' },
       { slug: 'concepts/execution-model', title: 'Execution Model' },
@@ -129,7 +135,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
     title: 'Getting Started',
     group: 'Introduction',
     description:
-      'Scaffold a filesystem-first eve agent project, run it locally with the terminal UI, and understand the core folder layout.',
+      'Scaffold a filesystem-first UDR (Unified Document Representation) agent project, run it locally with the terminal UI, and understand the core folder layout.',
     keywords: ['init', 'install', 'cli', 'quickstart', 'node', 'npm', 'pnpm', 'setup'],
     editPath: 'docs/getting-started.mdx',
     sections: [
@@ -148,7 +154,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
           {
             type: 'callout',
             title: 'Static docs design note',
-            body: 'This interactive documentation clone mirrors the visual rhythm, 3-column reading flow, and filesystem-first mental model of eve.dev using hash routing so it runs natively on GitHub Pages subpaths.',
+            body: 'This interactive documentation portal mirrors the visual rhythm, 3-column reading flow, and filesystem-first Unified Document Representation (UDR) mental model of udr.dev using hash routing so it runs natively on GitHub Pages subpaths.',
           },
         ],
       },
@@ -164,9 +170,9 @@ export const DOC_PAGES: Record<string, DocPage> = {
                 id: 'new',
                 label: 'New project',
                 description:
-                  'Run eve init as your first step to generate package.json, tsconfig.json, and starter agent/ files:',
+                  'Run udr init as your first step to generate package.json, tsconfig.json, and starter agent/ files:',
                 language: 'bash',
-                code: 'npx eve@latest init my-agent',
+                code: 'npx @udr/cli@latest init my-workspace',
                 footnote:
                   'Pass --non-interactive (-n) inside CI scripts or automation to exit cleanly without opening the interactive terminal UI.',
               },
@@ -174,11 +180,11 @@ export const DOC_PAGES: Record<string, DocPage> = {
                 id: 'existing',
                 label: 'Existing project',
                 description:
-                  'Install eve alongside the AI SDK and Zod inside an existing TypeScript repository:',
+                  'Install udr alongside the AI SDK and Zod inside an existing TypeScript repository:',
                 language: 'bash',
-                code: 'npm install eve@latest ai zod\nmkdir -p agent\necho "You are a helpful engineering assistant." > agent/instructions.md',
+                code: 'npm install udr@latest ai zod\nmkdir -p agent\necho "You are a helpful engineering assistant." > agent/instructions.md',
                 footnote:
-                  'eve discovers agent/instructions.md, tools/, skills/, and channels/ automatically based on file path conventions.',
+                  'UDR discovers agent/instructions.md, tools/, skills/, and channels/ automatically based on file path conventions.',
               },
               {
                 id: 'pnpm',
@@ -186,7 +192,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
                 description:
                   'Prefer pnpm for faster installs across monorepos and workspace packages:',
                 language: 'bash',
-                code: 'pnpm dlx eve@latest init my-agent\ncd my-agent\npnpm eve dev',
+                code: 'pnpm dlx @udr/cli@latest init my-workspace\ncd my-workspace\npnpm udr dev',
               },
             ],
           },
@@ -203,11 +209,11 @@ export const DOC_PAGES: Record<string, DocPage> = {
           {
             type: 'code',
             language: 'bash',
-            code: 'npx eve dev',
+            code: 'npx udr dev',
           },
           {
             type: 'paragraph',
-            text: 'Every time you edit instructions.md, add a TypeScript tool, or refine a subagent definition, eve hot-reloads the capability graph without wiping your active session checkpoints.',
+            text: 'Every time you edit instructions.md, add a TypeScript tool, or refine a subagent definition, UDR hot-reloads the capability graph without wiping your active session checkpoints.',
           },
         ],
       },
@@ -235,6 +241,19 @@ export const DOC_PAGES: Record<string, DocPage> = {
         ],
       },
       {
+        id: 'try-in-browser',
+        heading: 'Try commands in the browser',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Test udr filesystem commands against a live in-memory agent/ workspace. Scaffold tools, switch between Enterprise and Pro tenants, inspect resolved capabilities, or click any file on the left to edit it live.',
+          },
+          {
+            type: 'playground-widget',
+          },
+        ],
+      },
+      {
         id: 'next-steps',
         heading: 'Next steps',
         blocks: [
@@ -246,6 +265,52 @@ export const DOC_PAGES: Record<string, DocPage> = {
               ['Expose typed functions to the model', 'Tools'],
               ['Vary instructions or tools per tenant', 'Dynamic Capabilities'],
               ['Publish this docs site automatically to gh-pages', 'GitHub Pages CI/CD'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  playground: {
+    slug: 'playground',
+    title: 'API Playground',
+    group: 'Introduction',
+    description:
+      'Run live udr filesystem agent commands directly in your browser. Inspect dynamic capability resolution, scaffold tools and skills, edit files inline, and simulate durable turns with zero setup.',
+    keywords: ['playground', 'cli', 'terminal', 'sandbox', 'commands', 'inspect', 'add tool', 'run', 'eval'],
+    editPath: 'docs/playground.mdx',
+    sections: [
+      {
+        id: 'interactive-sandbox',
+        heading: 'Interactive workspace',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Everything runs client-side in an isolated virtual filesystem, so every command works offline and on GitHub Pages. Changes you make in the file editor or via CLI commands immediately affect udr inspect, udr eval, and udr run.',
+          },
+          {
+            type: 'playground-widget',
+          },
+        ],
+      },
+      {
+        id: 'command-reference',
+        heading: 'Supported commands',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Command', 'Description'],
+            rows: [
+              ['udr ls [path]', 'List files and their discovered capability role (tool, skill, config, dynamic).'],
+              ['udr cat <path>', 'Print the contents of any file in the virtual workspace.'],
+              ['udr inspect [--plan enterprise|pro]', 'Resolve active model, SLA policy, and dynamic tool inclusion.'],
+              ['udr add tool <name>', 'Create a typed Zod tool file inside agent/tools/<name>.ts.'],
+              ['udr add skill <name>', 'Create a Markdown skill guide inside agent/skills/<name>/SKILL.md.'],
+              ['udr rm <path>', 'Remove a file from the workspace and update the capability graph.'],
+              ['udr run "<prompt>" [--plan ...]', 'Simulate a checkpointed multi-step turn against active tools.'],
+              ['udr eval', 'Validate config, instructions, and Zod tool schemas across the workspace.'],
+              ['clear / reset', 'Clear terminal output or restore the starter agent/ directory.'],
             ],
           },
         ],
@@ -292,7 +357,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
             type: 'code',
             filename: 'agent/subagents/reviewer/agent.ts',
             language: 'ts',
-            code: `import { defineAgent } from "eve";
+            code: `import { defineAgent } from "udr";
 
 export default defineAgent({
   model: "anthropic/claude-opus-4.5",
@@ -319,7 +384,7 @@ export default defineAgent({
     slug: 'concepts/project-structure',
     title: 'Project Structure',
     group: 'Introduction',
-    description: 'How eve maps files and folders inside agent/ into runtime capabilities with zero boilerplate wiring.',
+    description: 'How UDR maps files and folders inside agent/ into runtime capabilities with zero boilerplate wiring.',
     keywords: ['filesystem', 'folders', 'structure', 'conventions', 'discovery'],
     editPath: 'docs/concepts/project-structure.mdx',
     sections: [
@@ -329,7 +394,7 @@ export default defineAgent({
         blocks: [
           {
             type: 'paragraph',
-            text: 'An eve agent is a plain directory. Rather than maintaining a central registry array of tools, prompts, and adapters, each file path determines how the runtime loads, type-checks, and hot-reloads that capability.',
+            text: 'A UDR workspace is a plain directory. Rather than maintaining a central registry array of tools, prompts, and adapters, each file path determines how the runtime loads, type-checks, and hot-reloads that capability.',
           },
           {
             type: 'table',
@@ -392,7 +457,7 @@ export default defineAgent({
         blocks: [
           {
             type: 'paragraph',
-            text: 'If a process restarts mid-turn, eve replays recorded step outputs from workflow storage and resumes directly at the first incomplete step without duplicating already-committed side effects.',
+            text: 'If a process restarts mid-turn, UDR replays recorded step outputs from workflow storage and resumes directly at the first incomplete step without duplicating already-committed side effects.',
           },
         ],
       },
@@ -415,7 +480,7 @@ export default defineAgent({
             type: 'code',
             filename: 'agent/agent.ts',
             language: 'ts',
-            code: `import { defineAgent } from "eve";
+            code: `import { defineAgent } from "udr";
 
 export default defineAgent({
   model: "anthropic/claude-sonnet-4.5",
@@ -437,7 +502,7 @@ export default defineAgent({
             type: 'code',
             filename: 'agent/agent.ts',
             language: 'ts',
-            code: `import { defineAgent, defineDynamic } from "eve";
+            code: `import { defineAgent, defineDynamic } from "udr";
 
 export default defineDynamic((ctx) => {
   const tier = ctx.session.auth.current?.attributes.plan;
@@ -489,7 +554,7 @@ You resolve billing and integration questions using verified account data.
             type: 'code',
             filename: 'agent/instructions/sla.ts',
             language: 'ts',
-            code: `import { defineDynamic, defineInstructions } from "eve/instructions";
+            code: `import { defineDynamic, defineInstructions } from "udr/instructions";
 
 export default defineDynamic((ctx) => {
   const plan = ctx.session.auth.current?.attributes.plan;
@@ -527,7 +592,7 @@ export default defineDynamic((ctx) => {
             type: 'code',
             filename: 'agent/tools/lookup_order.ts',
             language: 'ts',
-            code: `import { defineTool } from "eve/tools";
+            code: `import { defineTool } from "udr/tools";
 import { z } from "zod";
 
 export default defineTool({
@@ -556,7 +621,7 @@ export default defineTool({
             type: 'code',
             filename: 'agent/tools/page_on_call.ts',
             language: 'ts',
-            code: `import { defineDynamic, defineTool } from "eve/tools";
+            code: `import { defineDynamic, defineTool } from "udr/tools";
 import { z } from "zod";
 
 export default defineDynamic((ctx) => {
@@ -631,13 +696,13 @@ description: Steps to diagnose production latency regressions and post updates.
         blocks: [
           {
             type: 'paragraph',
-            text: 'Channels translate platform webhooks into normalized eve turns and render replies, threads, reactions, and approval buttons natively on each platform.',
+            text: 'Channels translate platform webhooks into normalized UDR turns and render replies, threads, reactions, and approval buttons natively on each platform.',
           },
           {
             type: 'code',
             filename: 'agent/channels/slack.ts',
             language: 'ts',
-            code: `import { defineChannel } from "eve/channels";
+            code: `import { defineChannel } from "udr/channels";
 
 export default defineChannel({
   provider: "slack",
@@ -667,7 +732,7 @@ export default defineChannel({
             type: 'code',
             filename: 'agent/connections/notion.ts',
             language: 'ts',
-            code: `import { defineConnection } from "eve/connections";
+            code: `import { defineConnection } from "udr/connections";
 
 export default defineConnection({
   type: "mcp",
@@ -746,7 +811,7 @@ export default defineConnection({
             type: 'code',
             filename: 'agent/schedules/weekly-digest.ts',
             language: 'ts',
-            code: `import { defineSchedule } from "eve/schedules";
+            code: `import { defineSchedule } from "udr/schedules";
 
 export default defineSchedule({
   cron: "0 9 * * 1",
@@ -842,7 +907,7 @@ export default defineSchedule({
           {
             type: 'code',
             language: 'bash',
-            code: 'npx eve eval --suite regression --fail-below 0.92',
+            code: 'npx udr eval --suite regression --fail-below 0.92',
           },
         ],
       },
@@ -912,7 +977,7 @@ export default defineSchedule({
     slug: 'deploy/self-hosting',
     title: 'Self-Hosting',
     group: 'Deploy',
-    description: 'Run the complete open-source eve runtime on your own container, Kubernetes cluster, or Postgres database.',
+    description: 'Run the complete open-source UDR runtime on your own container, Kubernetes cluster, or Postgres database.',
     keywords: ['self-host', 'docker', 'postgres', 'kubernetes'],
     editPath: 'docs/guides/deployment/self-hosting.mdx',
     sections: [
@@ -922,7 +987,7 @@ export default defineSchedule({
         blocks: [
           {
             type: 'paragraph',
-            text: 'Every managed service used by eve maps to an open interface—swap workflow storage to PostgreSQL, sandboxes to Docker or Firecracker, and model calls to any OpenAI-compatible gateway.',
+            text: 'Every managed service used by UDR maps to an open interface—swap workflow storage to PostgreSQL, sandboxes to Docker or Firecracker, and model calls to any OpenAI-compatible gateway.',
           },
         ],
       },
@@ -1152,7 +1217,7 @@ Cite the ticket or doc page you read before answering.`,
       'Add instructions that depend on the customer. Enterprise customers get a one-hour SLA, and Pro customers get a reply within a business day.',
     language: 'ts',
     code: {
-      enterprise: `import { defineDynamic, defineInstructions } from "eve/instructions";
+      enterprise: `import { defineDynamic, defineInstructions } from "udr/instructions";
 
 export default defineDynamic((ctx) => {
   const plan = ctx.session.auth.current?.attributes.plan; // "enterprise"
@@ -1164,7 +1229,7 @@ export default defineDynamic((ctx) => {
         : "Reply within one business day.",
   });
 });`,
-      pro: `import { defineDynamic, defineInstructions } from "eve/instructions";
+      pro: `import { defineDynamic, defineInstructions } from "udr/instructions";
 
 export default defineDynamic((ctx) => {
   const plan = ctx.session.auth.current?.attributes.plan; // "pro"
@@ -1188,7 +1253,7 @@ export default defineDynamic((ctx) => {
     description: 'Route stronger reasoning models and higher step budgets to Enterprise accounts.',
     language: 'ts',
     code: {
-      enterprise: `import { defineAgent, defineDynamic } from "eve";
+      enterprise: `import { defineAgent, defineDynamic } from "udr";
 
 export default defineDynamic((ctx) => {
   const isEnterprise = ctx.session.auth.current?.attributes.plan === "enterprise";
@@ -1198,7 +1263,7 @@ export default defineDynamic((ctx) => {
     maxSteps: isEnterprise ? 40 : 16,
   });
 });`,
-      pro: `import { defineAgent, defineDynamic } from "eve";
+      pro: `import { defineAgent, defineDynamic } from "udr";
 
 export default defineDynamic((ctx) => {
   const isEnterprise = ctx.session.auth.current?.attributes.plan === "enterprise";
@@ -1220,7 +1285,7 @@ export default defineDynamic((ctx) => {
     description: 'Return null to omit escalation tooling completely from non-Enterprise sessions.',
     language: 'ts',
     code: {
-      enterprise: `import { defineDynamic, defineTool } from "eve/tools";
+      enterprise: `import { defineDynamic, defineTool } from "udr/tools";
 import { z } from "zod";
 
 export default defineDynamic((ctx) => {
@@ -1233,7 +1298,7 @@ export default defineDynamic((ctx) => {
     execute: async ({ summary }) => ({ status: "paged", summary }),
   });
 });`,
-      pro: `import { defineDynamic, defineTool } from "eve/tools";
+      pro: `import { defineDynamic, defineTool } from "udr/tools";
 import { z } from "zod";
 
 export default defineDynamic((ctx) => {
@@ -1259,13 +1324,13 @@ export default defineDynamic((ctx) => {
     description: 'Run automated morning diagnostics for customers with active webhooks.',
     language: 'ts',
     code: {
-      enterprise: `import { defineSchedule } from "eve/schedules";
+      enterprise: `import { defineSchedule } from "udr/schedules";
 
 export default defineSchedule({
   cron: "0 */4 * * *", // Every 4 hours for Enterprise
   prompt: "Verify webhook delivery rate and flag retries above 1%.",
 });`,
-      pro: `import { defineSchedule } from "eve/schedules";
+      pro: `import { defineSchedule } from "udr/schedules";
 
 export default defineSchedule({
   cron: "0 9 * * 1", // Weekly summary for Pro
@@ -1388,88 +1453,88 @@ export const INTEGRATIONS: IntegrationEntry[] = [
     name: 'Slack',
     category: 'Channels',
     summary: 'Threaded replies, slash commands, interactive approval buttons, and signed event webhooks.',
-    packageName: '@eve/channel-slack',
-    snippet: `import { defineChannel } from "eve/channels";\nexport default defineChannel({ provider: "slack", replyInThread: true });`,
+    packageName: '@udr/channel-slack',
+    snippet: `import { defineChannel } from "udr/channels";\nexport default defineChannel({ provider: "slack", replyInThread: true });`,
   },
   {
     id: 'github',
     name: 'GitHub',
     category: 'Channels',
     summary: 'Listen to issues, pull requests, and review comments with repository-scoped credentials.',
-    packageName: '@eve/channel-github',
-    snippet: `import { defineChannel } from "eve/channels";\nexport default defineChannel({ provider: "github", events: ["issues", "pull_request"] });`,
+    packageName: '@udr/channel-github',
+    snippet: `import { defineChannel } from "udr/channels";\nexport default defineChannel({ provider: "github", events: ["issues", "pull_request"] });`,
   },
   {
     id: 'discord',
     name: 'Discord',
     category: 'Channels',
     summary: 'Slash commands and persistent channel threads backed by durable session state.',
-    packageName: '@eve/channel-discord',
-    snippet: `import { defineChannel } from "eve/channels";\nexport default defineChannel({ provider: "discord", threadPerTurn: true });`,
+    packageName: '@udr/channel-discord',
+    snippet: `import { defineChannel } from "udr/channels";\nexport default defineChannel({ provider: "discord", threadPerTurn: true });`,
   },
   {
     id: 'web-chat',
     name: 'Web Chat',
     category: 'Channels',
     summary: 'Streaming React client transport with resumable turn playback after page reloads.',
-    packageName: '@eve/client',
-    snippet: `import { defineChannel } from "eve/channels";\nexport default defineChannel({ provider: "web", streaming: true });`,
+    packageName: '@udr/client',
+    snippet: `import { defineChannel } from "udr/channels";\nexport default defineChannel({ provider: "web", streaming: true });`,
   },
   {
     id: 'linear',
     name: 'Linear',
     category: 'Channels',
     summary: 'Trigger triage agents when issues move between workflow states or receive mentions.',
-    packageName: '@eve/channel-linear',
-    snippet: `import { defineChannel } from "eve/channels";\nexport default defineChannel({ provider: "linear", autoAssignLabel: "agent" });`,
+    packageName: '@udr/channel-linear',
+    snippet: `import { defineChannel } from "udr/channels";\nexport default defineChannel({ provider: "linear", autoAssignLabel: "agent" });`,
   },
   {
     id: 'email',
     name: 'Email',
     category: 'Channels',
     summary: 'Inbound reply parsing with full message threading and attachment extraction.',
-    packageName: '@eve/channel-email',
-    snippet: `import { defineChannel } from "eve/channels";\nexport default defineChannel({ provider: "email", domain: "agents.example.com" });`,
+    packageName: '@udr/channel-email',
+    snippet: `import { defineChannel } from "udr/channels";\nexport default defineChannel({ provider: "email", domain: "agents.example.com" });`,
   },
   {
     id: 'mcp-notion',
     name: 'Notion MCP',
     category: 'MCP & API',
     summary: 'Search workspaces, read launch docs, and append structured meeting notes over MCP.',
-    packageName: 'eve/connections',
-    snippet: `import { defineConnection } from "eve/connections";\nexport default defineConnection({ type: "mcp", url: "https://mcp.notion.com/sse" });`,
+    packageName: 'udr/connections',
+    snippet: `import { defineConnection } from "udr/connections";\nexport default defineConnection({ type: "mcp", url: "https://mcp.notion.com/sse" });`,
   },
   {
     id: 'mcp-postgres',
     name: 'PostgreSQL MCP',
     category: 'MCP & API',
     summary: 'Read-only parameterized SQL introspection and schema exploration with row limits.',
-    packageName: 'eve/connections',
-    snippet: `import { defineConnection } from "eve/connections";\nexport default defineConnection({ type: "mcp", url: process.env.PG_MCP_URL });`,
+    packageName: 'udr/connections',
+    snippet: `import { defineConnection } from "udr/connections";\nexport default defineConnection({ type: "mcp", url: process.env.PG_MCP_URL });`,
   },
   {
     id: 'openapi-stripe',
     name: 'Stripe OpenAPI',
     category: 'MCP & API',
     summary: 'Expose vetted billing lookup endpoints from an OpenAPI 3.1 document automatically.',
-    packageName: 'eve/connections',
-    snippet: `import { defineConnection } from "eve/connections";\nexport default defineConnection({ type: "openapi", specUrl: "https://api.stripe.com/spec.json" });`,
+    packageName: 'udr/connections',
+    snippet: `import { defineConnection } from "udr/connections";\nexport default defineConnection({ type: "openapi", specUrl: "https://api.stripe.com/spec.json" });`,
   },
   {
     id: 'workflow-pg',
     name: 'Postgres Workflow Store',
     category: 'Runtime',
     summary: 'Self-hosted durable step checkpointing stored inside your existing PostgreSQL cluster.',
-    packageName: '@eve/workflow-postgres',
-    snippet: `import { createPostgresStore } from "@eve/workflow-postgres";\nexport const store = createPostgresStore({ url: process.env.DATABASE_URL });`,
+    packageName: '@udr/workflow-postgres',
+    snippet: `import { createPostgresStore } from "@udr/workflow-postgres";\nexport const store = createPostgresStore({ url: process.env.DATABASE_URL });`,
   },
   {
     id: 'sandbox-docker',
     name: 'Docker Sandbox',
     category: 'Runtime',
     summary: 'Isolated local container runtime for running bash commands, tests, and code patches.',
-    packageName: '@eve/sandbox-docker',
-    snippet: `import { createDockerSandbox } from "@eve/sandbox-docker";\nexport const sandbox = createDockerSandbox({ image: "node:22-slim" });`,
+    packageName: '@udr/sandbox-docker',
+    snippet: `import { createDockerSandbox } from "@udr/sandbox-docker";\nexport const sandbox = createDockerSandbox({ image: "node:22-slim" });`,
   },
   {
     id: 'gh-pages',
@@ -1485,7 +1550,7 @@ export interface BenchmarkRow {
   id: string;
   suite: 'Durability' | 'Tool Accuracy' | 'Latency';
   task: string;
-  eveScore: number;
+  udrScore: number;
   statelessLoop: number;
   unit: string;
   higherIsBetter: boolean;
@@ -1496,7 +1561,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'crash-resume',
     suite: 'Durability',
     task: 'Mid-turn worker restart recovery',
-    eveScore: 99.4,
+    udrScore: 99.4,
     statelessLoop: 41.0,
     unit: '%',
     higherIsBetter: true,
@@ -1505,7 +1570,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'dup-prevention',
     suite: 'Durability',
     task: 'Duplicate side-effect prevention',
-    eveScore: 99.8,
+    udrScore: 99.8,
     statelessLoop: 62.5,
     unit: '%',
     higherIsBetter: true,
@@ -1514,7 +1579,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'park-wait',
     suite: 'Durability',
     task: '24h human approval resumption',
-    eveScore: 100.0,
+    udrScore: 100.0,
     statelessLoop: 18.0,
     unit: '%',
     higherIsBetter: true,
@@ -1523,7 +1588,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'schema-pass',
     suite: 'Tool Accuracy',
     task: 'Strict Zod schema adherence',
-    eveScore: 96.8,
+    udrScore: 96.8,
     statelessLoop: 84.2,
     unit: '%',
     higherIsBetter: true,
@@ -1532,7 +1597,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'tenant-leak',
     suite: 'Tool Accuracy',
     task: 'Unauthorized tool exclusion rate',
-    eveScore: 100.0,
+    udrScore: 100.0,
     statelessLoop: 87.5,
     unit: '%',
     higherIsBetter: true,
@@ -1541,7 +1606,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'citation-acc',
     suite: 'Tool Accuracy',
     task: 'Evidence-backed citation match',
-    eveScore: 94.1,
+    udrScore: 94.1,
     statelessLoop: 78.6,
     unit: '%',
     higherIsBetter: true,
@@ -1550,7 +1615,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'cold-boot',
     suite: 'Latency',
     task: 'Warm checkpoint resume overhead',
-    eveScore: 42,
+    udrScore: 42,
     statelessLoop: 310,
     unit: 'ms',
     higherIsBetter: false,
@@ -1559,7 +1624,7 @@ export const BENCHMARKS: BenchmarkRow[] = [
     id: 'prompt-load',
     suite: 'Latency',
     task: 'Skill lazy-load token savings',
-    eveScore: 68.5,
+    udrScore: 68.5,
     statelessLoop: 0,
     unit: '% saved',
     higherIsBetter: true,
@@ -1595,6 +1660,8 @@ export function docPageToMarkdown(page: DocPage): string {
           parts.push(`| ${row.join(' | ')} |`);
         }
         parts.push('');
+      } else if (block.type === 'playground-widget') {
+        parts.push('> Interactive API Playground widget — open in browser to run live udr commands.', '');
       }
     }
   }

@@ -1,23 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BenchmarksPage } from './components/BenchmarksPage';
+import { CliPage } from './components/cli/CliPage';
 import { DeployPage } from './components/DeployPage';
+import { DocsAgentDrawer } from './components/DocsAgentDrawer';
 import { DocsPage } from './components/DocsPage';
 import { Footer, ThemeMode } from './components/Footer';
 import { IntegrationsPage } from './components/IntegrationsPage';
 import { OverviewPage } from './components/OverviewPage';
+import { RestApiPage } from './components/rest-api/RestApiPage';
 import { SearchModal } from './components/SearchModal';
 import { TopNav } from './components/TopNav';
+import { CLI_COMMANDS } from './data/cliData';
+import { DOC_PAGES } from './data/docsData';
+import { API_ENDPOINTS } from './data/restApiData';
 import {
   TopRoute,
   formatHashRoute,
   parseHashRoute,
 } from './utils/docsUtils';
+import { applySeoMeta, getPageSeoMeta } from './utils/seoUtils';
 
-const THEME_STORAGE_KEY = 'eve_docs_theme_v1';
+const THEME_STORAGE_KEY = 'udr_docs_theme_v1';
 
 export default function App() {
   const [route, setRoute] = useState(() => parseHashRoute(window.location.hash));
   const [searchOpen, setSearchOpen] = useState(false);
+  const [agentOpen, setAgentOpen] = useState(false);
+  const [pendingAgentPrompt, setPendingAgentPrompt] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -29,6 +38,18 @@ export default function App() {
     return 'light';
   });
 
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const prefersDark =
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return saved === 'dark' || (saved === 'system' && prefersDark);
+    } catch {
+      return false;
+    }
+  });
+
   // Sync theme mode with <html> .dark class
   useEffect(() => {
     const root = document.documentElement;
@@ -37,6 +58,7 @@ export default function App() {
         window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const shouldDark = theme === 'dark' || (theme === 'system' && prefersDark);
       root.classList.toggle('dark', shouldDark);
+      setIsDark(shouldDark);
     };
     apply();
     try {
@@ -59,6 +81,28 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // Update per-route <title>, description, OpenGraph, Twitter, and canonical tags
+  useEffect(() => {
+    const endpoint =
+      route.view === 'rest-api' && route.apiEndpointId
+        ? API_ENDPOINTS.find((ep) => ep.id === route.apiEndpointId)
+        : undefined;
+    const docTitle = route.view === 'docs' ? DOC_PAGES[route.docSlug]?.title : undefined;
+    const cliCommandName =
+      route.view === 'cli' && route.cliCommand
+        ? CLI_COMMANDS.find((c) => c.id === route.cliCommand)?.name
+        : undefined;
+    applySeoMeta(
+      getPageSeoMeta(route, {
+        endpointTitle: endpoint?.title,
+        endpointMethod: endpoint?.method,
+        endpointPath: endpoint?.path,
+        docTitle,
+        cliCommandName,
+      }),
+    );
+  }, [route]);
 
   // Global Cmd+K / Ctrl+K shortcut for instant search
   useEffect(() => {
@@ -90,6 +134,20 @@ export default function App() {
     [navigate],
   );
 
+  const handleSelectApiEndpoint = useCallback(
+    (category: string, endpointId: string) => {
+      navigate('rest-api', `${category}/${endpointId}`);
+    },
+    [navigate],
+  );
+
+  const handleSelectCliCommand = useCallback(
+    (commandId?: string) => {
+      navigate('cli', commandId);
+    },
+    [navigate],
+  );
+
   const toggleThemeQuick = useCallback(() => {
     setTheme((prev) => {
       const currentlyDark = document.documentElement.classList.contains('dark');
@@ -103,6 +161,9 @@ export default function App() {
         currentView={route.view}
         onNavigate={(view, slug) => navigate(view, slug)}
         onOpenSearch={() => setSearchOpen(true)}
+        onOpenAgent={() => setAgentOpen(true)}
+        isDark={isDark}
+        onToggleTheme={toggleThemeQuick}
         mobileMenuOpen={mobileMenuOpen}
         onToggleMobileMenu={() => setMobileMenuOpen((v) => !v)}
       />
@@ -116,6 +177,26 @@ export default function App() {
             docSlug={route.docSlug}
             sectionId={route.sectionId}
             onSelectDoc={handleSelectDoc}
+          />
+        )}
+        {route.view === 'rest-api' && (
+          <RestApiPage
+            apiPage={route.apiPage}
+            apiCategory={route.apiCategory}
+            apiEndpointId={route.apiEndpointId}
+            onSelectPage={(page) =>
+              navigate('rest-api', page === 'overview' ? undefined : page)
+            }
+            onSelectEndpoint={handleSelectApiEndpoint}
+            onBackToDocs={() => navigate('docs', 'getting-started')}
+            onOpenDeploy={() => navigate('deploy')}
+          />
+        )}
+        {route.view === 'cli' && (
+          <CliPage
+            commandId={route.cliCommand}
+            onSelectCommand={handleSelectCliCommand}
+            onBackToDocs={() => navigate('docs', 'getting-started')}
           />
         )}
         {route.view === 'integrations' && <IntegrationsPage />}
@@ -135,7 +216,21 @@ export default function App() {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectDoc={handleSelectDoc}
+        onSelectApiEndpoint={handleSelectApiEndpoint}
+        onSelectCliCommand={handleSelectCliCommand}
+        onAskAgent={(prompt) => {
+          setPendingAgentPrompt(prompt ?? null);
+          setAgentOpen(true);
+        }}
         onToggleTheme={toggleThemeQuick}
+      />
+
+      <DocsAgentDrawer
+        open={agentOpen}
+        onClose={() => setAgentOpen(false)}
+        onNavigate={navigate}
+        pendingPrompt={pendingAgentPrompt}
+        onClearPendingPrompt={() => setPendingAgentPrompt(null)}
       />
     </div>
   );

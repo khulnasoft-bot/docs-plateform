@@ -57,8 +57,8 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
 
   const installCommand =
     installMode === 'human'
-      ? 'npx eve@latest init my-agent'
-      : 'curl -fsSL https://eve.dev/install.sh | sh && eve init --non-interactive';
+      ? 'npx @udr/cli@latest init my-workspace'
+      : 'curl -fsSL https://udr.dev/install.sh | sh && udr init --non-interactive';
 
   useEffect(() => {
     return () => {
@@ -108,12 +108,15 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left hero column */}
           <div className="lg:col-span-5">
+            <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+              UDR · Unified Document Representation
+            </p>
             <h1 className="text-[clamp(2.5rem,4.5vw,4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-neutral-950 dark:text-white">
               Build production AI agents
             </h1>
             <p className="mt-5 max-w-md text-[17px] leading-[1.6] text-neutral-600 dark:text-neutral-400">
-              eve is an open-source agent framework for durable, long-running work. Build, govern,
-              and evolve enterprise-grade agents that scale.
+              UDR (Unified Document Representation) is an open-source framework for durable,
+              long-running work. Build, govern, and evolve enterprise-grade workspaces that scale.
             </p>
 
             {/* Interactive command toggle */}
@@ -607,7 +610,7 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
               {[
                 {
                   title: 'Static',
-                  desc: 'Build agents from files in a directory, and each file path determines how eve loads it.',
+                  desc: 'Build agents from files in a directory, and each file path determines how UDR loads it.',
                   slug: 'concepts/project-structure',
                 },
                 {
@@ -726,32 +729,86 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* Unified Developer Portal Bridge & Final CTA */}
       <section className="border-t border-neutral-200/80 py-20 dark:border-neutral-800/80">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div>
-            <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">
-              Ready to ship your docs to GitHub Pages?
-            </h2>
-            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-              Generate a ready-to-commit GitHub Actions workflow or dive straight into the docs.
-            </p>
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 mb-14">
+            {[
+              {
+                title: 'REST API Reference',
+                description:
+                  'Explore 13 categories including Logs, Storage, and Security with stateful simulation and Live fetch mode.',
+                actionLabel: 'Browse REST API',
+                onClick: () => onNavigate('rest-api'),
+              },
+              {
+                title: 'CLI Reference',
+                description:
+                  'Run 15 udr CLI commands interactively in the browser—from init and config to deploy, logs, env, and firewall.',
+                actionLabel: 'Open CLI Terminal',
+                onClick: () => onNavigate('cli'),
+              },
+              {
+                title: 'OpenAPI 3.1 Import',
+                description:
+                  'Paste or upload any OpenAPI JSON spec in the browser to generate an interactive API reference immediately.',
+                actionLabel: 'Open API Explorer',
+                onClick: () => onNavigate('rest-api', 'getting-started'),
+              },
+              {
+                title: 'Automated GitHub Pages',
+                description:
+                  'Auto-deploy docs, API reference, and CLI docs on push to main with generated sitemap.xml and SEO tags.',
+                actionLabel: 'Configure Deploy',
+                onClick: () => onNavigate('deploy'),
+              },
+            ].map((card) => (
+              <button
+                key={card.title}
+                type="button"
+                onClick={card.onClick}
+                className="group flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 text-left transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#101010] dark:hover:border-neutral-700"
+              >
+                <div>
+                  <h3 className="text-base font-medium text-neutral-950 dark:text-white">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    {card.description}
+                  </p>
+                </div>
+                <span className="mt-6 text-xs font-medium text-neutral-950 underline-offset-4 group-hover:underline dark:text-white">
+                  {card.actionLabel} →
+                </span>
+              </button>
+            ))}
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('deploy')}
-              className="rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 whitespace-nowrap dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
-            >
-              Configure GitHub Pages
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('docs', 'getting-started')}
-              className="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-100 dark:hover:bg-neutral-800"
-            >
-              Open documentation
-            </button>
+
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-neutral-200/80 pt-12 sm:flex-row sm:items-center dark:border-neutral-800/80">
+            <div>
+              <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">
+                One developer portal. Zero server setup.
+              </h2>
+              <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+                Switch effortlessly between filesystem agent docs, the live REST API reference, and automated Pages deployment.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('rest-api')}
+                className="rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 whitespace-nowrap dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+              >
+                Explore REST API
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('docs', 'getting-started')}
+                className="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-100 dark:hover:bg-neutral-800"
+              >
+                Open documentation
+              </button>
+            </div>
           </div>
         </div>
       </section>

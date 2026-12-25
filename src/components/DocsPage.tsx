@@ -17,6 +17,7 @@ import {
   docPageToMarkdown,
 } from '../data/docsData';
 import { formatHashRoute } from '../utils/docsUtils';
+import { ApiPlayground } from './ApiPlayground';
 import { CodeBlock } from './CodeBlock';
 import { WorkflowGenerator } from './WorkflowGenerator';
 
@@ -431,6 +432,9 @@ export function DocsPage({ docSlug, sectionId, onSelectDoc }: DocsPageProps) {
                         }
                         if (block.type === 'workflow-widget') {
                           return <WorkflowGenerator key={bIdx} />;
+                        }
+                        if (block.type === 'playground-widget') {
+                          return <ApiPlayground key={bIdx} />;
                         }
                         return null;
                       })}

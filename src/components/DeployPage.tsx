@@ -8,7 +8,7 @@ interface DeployPageProps {
   onNavigate: (view: TopRoute, docSlug?: string) => void;
 }
 
-const CHECKLIST_KEY = 'eve_docs_gh_pages_checklist_v1';
+const CHECKLIST_KEY = 'udr_docs_gh_pages_checklist_v1';
 
 const DEPLOY_STEPS = [
   {

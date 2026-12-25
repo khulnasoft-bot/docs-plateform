@@ -35,12 +35,33 @@ test('parseHashRoute handles overview, docs slugs, anchors, and top-level views'
     docSlug: 'getting-started',
     sectionId: '',
   });
+  assert.deepEqual(parseHashRoute('#/rest-api'), {
+    view: 'rest-api',
+    docSlug: 'getting-started',
+    sectionId: '',
+    apiPage: 'overview',
+  });
+  assert.deepEqual(parseHashRoute('#/rest-api/errors'), {
+    view: 'rest-api',
+    docSlug: 'getting-started',
+    sectionId: '',
+    apiPage: 'errors',
+  });
+  assert.deepEqual(parseHashRoute('#/rest-api/projects/list-projects'), {
+    view: 'rest-api',
+    docSlug: 'getting-started',
+    sectionId: '',
+    apiCategory: 'projects',
+    apiEndpointId: 'list-projects',
+  });
 });
 
 test('formatHashRoute builds clean gh-pages safe hash URLs', () => {
   assert.equal(formatHashRoute('overview'), '#/');
   assert.equal(formatHashRoute('docs', 'tools'), '#/docs/tools');
   assert.equal(formatHashRoute('docs', 'tools', 'schema'), '#/docs/tools#schema');
+  assert.equal(formatHashRoute('rest-api'), '#/rest-api');
+  assert.equal(formatHashRoute('rest-api', 'projects/list-projects'), '#/rest-api/projects/list-projects');
   assert.equal(formatHashRoute('benchmarks'), '#/benchmarks');
 });
 
@@ -52,7 +73,7 @@ test('normalizeBasePath handles relative, subpath, and root custom domains', () 
 
 test('generateGitHubPagesWorkflow outputs valid branch, base path, and CNAME settings', () => {
   const yaml = generateGitHubPagesWorkflow({
-    repoName: 'eve-docs-clone',
+    repoName: 'udr-docs-clone',
     branch: 'main',
     nodeVersion: '22',
     packageManager: 'npm',
@@ -62,12 +83,12 @@ test('generateGitHubPagesWorkflow outputs valid branch, base path, and CNAME set
   });
 
   assert.match(yaml, /branches: \["main"\]/);
-  assert.match(yaml, /VITE_BASE_PATH: "\/eve-docs-clone\/"/);
+  assert.match(yaml, /VITE_BASE_PATH: "\/udr-docs-clone\/"/);
   assert.match(yaml, /pull_request:/);
   assert.match(yaml, /actions\/deploy-pages@v4/);
 
   const customDomainYaml = generateGitHubPagesWorkflow({
-    repoName: 'eve-docs-clone',
+    repoName: 'udr-docs-clone',
     branch: 'production',
     nodeVersion: '24',
     packageManager: 'pnpm',
@@ -114,10 +135,10 @@ test('searchDocs ranks title matches higher and returns matched headings', () =>
 });
 
 test('tokenizeCodeLine safely classifies keywords, strings, and comments', () => {
-  const tsTokens = tokenizeCodeLine('import { defineAgent } from "eve"; // entry', 'ts');
+  const tsTokens = tokenizeCodeLine('import { defineAgent } from "udr"; // entry', 'ts');
   assert.equal(tsTokens[0]?.kind, 'kw');
   assert.equal(tsTokens[0]?.value, 'import');
-  assert.ok(tsTokens.some((t) => t.kind === 'str' && t.value === '"eve"'));
+  assert.ok(tsTokens.some((t) => t.kind === 'str' && t.value === '"udr"'));
   assert.ok(tsTokens.some((t) => t.kind === 'cm' && t.value === '// entry'));
 
   const yamlTokens = tokenizeCodeLine('  node-version: "22"', 'yaml');
