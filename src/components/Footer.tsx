@@ -76,6 +76,18 @@ export function Footer({ theme, onChangeTheme, onNavigate }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-neutral-600 dark:text-neutral-400">
               <li>
                 <a
+                  href={formatHashRoute('studio')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('studio');
+                  }}
+                  className="transition-colors hover:text-neutral-950 dark:hover:text-white"
+                >
+                  UI Studio
+                </a>
+              </li>
+              <li>
+                <a
                   href={formatHashRoute('rest-api')}
                   onClick={(e) => {
                     e.preventDefault();

@@ -15,6 +15,7 @@ interface TopNavProps {
 
 const NAV_ITEMS: { id: TopRoute; label: string; docSlug?: string }[] = [
   { id: 'overview', label: 'Overview' },
+  { id: 'studio', label: 'UI Studio' },
   { id: 'docs', label: 'Docs', docSlug: 'getting-started' },
   { id: 'rest-api', label: 'REST API' },
   { id: 'cli', label: 'CLI' },

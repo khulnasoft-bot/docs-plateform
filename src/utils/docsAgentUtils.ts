@@ -106,6 +106,28 @@ const PORTAL_BEST_PRACTICE_GUIDES: AgentSource[] = [
     route: { view: 'cli', slug: 'config' },
     keywords: ['token', 'mask', 'secret', 'security', 'credential', 'profile', 'config', 'ci', 'json', 'env', 'best practice'],
   },
+  {
+    id: 'guide-ui-studio',
+    kind: 'guide',
+    title: 'UI Studio — Idea to Web App',
+    subtitle: 'UI Studio · Zero-CDN Renderer',
+    snippet:
+      'Open UI Studio (#/studio) to turn an idea prompt, starter blueprint, or built-in reusable UI component template (Navigation bars, Split/Waitlist Heroes, 3-column Feature grids, Workflow tabs, Monthly/Annual Pricing tables, Testimonials, FAQ accordions, Contact forms, Data tables, Multi-column Footers) into a lightweight single-file web application. Preview components live, insert them at top, below header, or appended to your canvas with Undo support, and export standalone HTML or React TSX.',
+    hash: '#/studio',
+    route: { view: 'studio' },
+    keywords: ['studio', 'ui', 'render', 'builder', 'preview', 'tailwind', 'react', 'tsx', 'export', 'html', 'fast', 'streaming', 'blueprint', 'component', 'library', 'hero', 'pricing', 'feature', 'insert'],
+  },
+  {
+    id: 'guide-design-system-md',
+    kind: 'guide',
+    title: 'DESIGN.md — AI-Readable Design System Layer',
+    subtitle: 'UI Studio · Google Stitch Format',
+    snippet:
+      'UI Studio includes a Google Stitch-inspired DESIGN.md specification layer (#/docs/design-system and the DESIGN.md button in #/studio). It combines YAML front matter machine tokens (light/dark surface, primary, accent, typography, radius, motion) with 10 canonical Markdown sections, runs real-time WCAG 2.1 contrast auditing across 6 pairs, provides 4 WCAG-verified presets, compiles --udr-* CSS variables into live previews & standalone HTML exports, supports .md file import/export, and automatically grounds Gemini UI generation in /api/studio/render.',
+    hash: '#/docs/design-system',
+    route: { view: 'docs', slug: 'design-system' },
+    keywords: ['design.md', 'design system', 'stitch', 'tokens', 'wcag', 'contrast', 'preset', 'css variables', 'typography', 'yaml', 'import', 'export'],
+  },
 ];
 
 function extractDocSnippet(page: DocPage, maxChars = 620): string {

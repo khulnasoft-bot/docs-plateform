@@ -47,6 +47,11 @@ test('parseHashRoute handles overview, docs slugs, anchors, and top-level views'
     sectionId: '',
     apiPage: 'errors',
   });
+  assert.deepEqual(parseHashRoute('#/studio'), {
+    view: 'studio',
+    docSlug: 'getting-started',
+    sectionId: '',
+  });
   assert.deepEqual(parseHashRoute('#/rest-api/projects/list-projects'), {
     view: 'rest-api',
     docSlug: 'getting-started',
@@ -58,6 +63,7 @@ test('parseHashRoute handles overview, docs slugs, anchors, and top-level views'
 
 test('formatHashRoute builds clean gh-pages safe hash URLs', () => {
   assert.equal(formatHashRoute('overview'), '#/');
+  assert.equal(formatHashRoute('studio'), '#/studio');
   assert.equal(formatHashRoute('docs', 'tools'), '#/docs/tools');
   assert.equal(formatHashRoute('docs', 'tools', 'schema'), '#/docs/tools#schema');
   assert.equal(formatHashRoute('rest-api'), '#/rest-api');

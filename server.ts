@@ -228,6 +228,137 @@ async function startServer() {
     }
   });
 
+  const STUDIO_SYSTEM_INSTRUCTION = `You are UDR Studio, an ultra-fast UI compiler that transforms natural-language product ideas into crisp, lightweight, responsive single-file web applications.
+
+Output format (STRICT — return ONLY these exact delimiter sections, no conversational prose or markdown fences):
+<!--UDR_TITLE: Short 2-4 word App Title-->
+<!--UDR_HTML-->
+Clean semantic HTML body markup using standard Tailwind utility classes (supports dark: variants, sm:/md:/lg: grid & flex utilities, neutral/slate/emerald/blue/indigo/amber/rose colors, tabular-nums for figures). Keep markup compact, accessible, and crisp.
+<!--/UDR_HTML-->
+<!--UDR_STYLE-->
+Optional small extra CSS rules only if needed (keep under 15 lines).
+<!--/UDR_STYLE-->
+<!--UDR_SCRIPT-->
+Clean vanilla ES6 DOM JavaScript adding genuine client-side interactivity (tabs, filters, forms, calculations, state updates). Never reference external libraries or CDNs.
+<!--/UDR_SCRIPT-->
+
+Design & Performance Rules:
+- If an Active DESIGN.md Specification is provided, strictly honor its semantic color palette, typography pairings, shape radii, spacing density, voice rules, and Do's/Don'ts constraints.
+- Zero external CDN links, zero external image URLs (use crisp inline SVG icons if needed).
+- Full light and dark mode parity using neutral-* / slate-* and dark:* Tailwind classes.
+- No decorative status/pulsing dots, no fake scorecards ("92/100"), no border-l-4 accents, no redundant nested cards.
+- Every interactive control (buttons, filters, forms, tabs) must be wired in <!--UDR_SCRIPT-->.`;
+
+  app.post('/api/studio/render', async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as {
+      prompt?: unknown;
+      preset?: unknown;
+      theme?: unknown;
+      currentHtml?: unknown;
+      currentCss?: unknown;
+      currentJs?: unknown;
+      designMd?: unknown;
+    };
+
+    const rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
+    if (!rawPrompt) {
+      res.status(400).json({ error: 'Please describe the UI you want to build.' });
+      return;
+    }
+    if (rawPrompt.length > 2000) {
+      res.status(400).json({ error: 'Prompt is too long. Please keep it under 2,000 characters.' });
+      return;
+    }
+
+    const ai = getAiClient();
+    if (!ai) {
+      res.status(503).json({
+        error: 'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets to generate UI with AI.',
+      });
+      return;
+    }
+
+    const preset =
+      typeof body.preset === 'string' && ['minimal', 'console', 'editorial', 'storefront'].includes(body.preset)
+        ? body.preset
+        : 'minimal';
+    const theme = body.theme === 'dark' ? 'dark' : 'light';
+    const currentHtml = typeof body.currentHtml === 'string' ? body.currentHtml.trim().slice(0, 14000) : '';
+    const currentCss = typeof body.currentCss === 'string' ? body.currentCss.trim().slice(0, 4000) : '';
+    const currentJs = typeof body.currentJs === 'string' ? body.currentJs.trim().slice(0, 6000) : '';
+    const designMd = typeof body.designMd === 'string' ? body.designMd.trim().slice(0, 8000) : '';
+
+    const promptSections = [
+      `Style direction: ${preset}`,
+      `Initial preview theme: ${theme} (still include dark:* classes so both themes look crisp)`,
+    ];
+    if (designMd) {
+      promptSections.push(
+        `Project Design System Contract (Google Stitch DESIGN.md — follow tokens, typography, radii, and Do's/Don'ts):\n${designMd}`,
+      );
+    }
+    if (currentHtml) {
+      promptSections.push(
+        `Existing workspace to refine/extend based on the new instruction:\n<!--UDR_HTML-->\n${currentHtml}\n<!--/UDR_HTML-->${
+          currentCss ? `\n<!--UDR_STYLE-->\n${currentCss}\n<!--/UDR_STYLE-->` : ''
+        }${currentJs ? `\n<!--UDR_SCRIPT-->\n${currentJs}\n<!--/UDR_SCRIPT-->` : ''}`,
+      );
+    }
+    promptSections.push(`User request:\n${rawPrompt}`);
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    let clientClosed = false;
+    req.on('close', () => {
+      clientClosed = true;
+    });
+
+    const writeEvent = (eventName: string, data: unknown) => {
+      if (clientClosed) return;
+      res.write(`event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`);
+    };
+
+    const startTime = Date.now();
+    try {
+      const stream = await ai.interactions.create({
+        model: MODEL_NAME,
+        system_instruction: STUDIO_SYSTEM_INSTRUCTION,
+        input: promptSections.join('\n\n'),
+        generation_config: {
+          thinking_level: 'minimal',
+        },
+        stream: true,
+        store: false,
+      });
+
+      for await (const event of stream) {
+        if (clientClosed) break;
+        if (event.event_type === 'step.delta' && event.delta?.type === 'text' && event.delta.text) {
+          writeEvent('delta', { text: event.delta.text });
+        } else if (event.event_type === 'interaction.completed') {
+          writeEvent('done', {
+            elapsedMs: Date.now() - startTime,
+            totalTokens: event.interaction?.usage?.total_tokens ?? null,
+          });
+        }
+      }
+
+      if (!clientClosed) {
+        res.end();
+      }
+    } catch (err) {
+      const mapped = mapGeminiError(err);
+      console.error('[api/studio/render] Gemini error:', err instanceof Error ? err.message : err);
+      writeEvent('error', { status: mapped.status, error: mapped.message });
+      if (!clientClosed) {
+        res.end();
+      }
+    }
+  });
+
   const httpServer = http.createServer(app);
 
   if (!IS_PRODUCTION) {

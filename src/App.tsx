@@ -9,6 +9,7 @@ import { IntegrationsPage } from './components/IntegrationsPage';
 import { OverviewPage } from './components/OverviewPage';
 import { RestApiPage } from './components/rest-api/RestApiPage';
 import { SearchModal } from './components/SearchModal';
+import { StudioPage } from './components/studio/StudioPage';
 import { TopNav } from './components/TopNav';
 import { CLI_COMMANDS } from './data/cliData';
 import { DOC_PAGES } from './data/docsData';
@@ -172,6 +173,7 @@ export default function App() {
         {route.view === 'overview' && (
           <OverviewPage onNavigate={(view, slug) => navigate(view, slug)} />
         )}
+        {route.view === 'studio' && <StudioPage portalIsDark={isDark} />}
         {route.view === 'docs' && (
           <DocsPage
             docSlug={route.docSlug}

@@ -110,6 +110,7 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
       { slug: 'subagents', title: 'Subagents' },
       { slug: 'schedules', title: 'Schedules' },
       { slug: 'guides/dynamic-capabilities', title: 'Dynamic Capabilities' },
+      { slug: 'design-system', title: 'DESIGN.md Spec' },
     ],
   },
   {
@@ -988,6 +989,126 @@ export default defineSchedule({
           {
             type: 'paragraph',
             text: 'Every managed service used by UDR maps to an open interface—swap workflow storage to PostgreSQL, sandboxes to Docker or Firecracker, and model calls to any OpenAI-compatible gateway.',
+          },
+        ],
+      },
+    ],
+  },
+
+  'design-system': {
+    slug: 'design-system',
+    title: 'DESIGN.md Spec',
+    group: 'Build',
+    description:
+      'Author an AI-readable design-system contract inspired by the open Google Stitch DESIGN.md format with YAML machine tokens, 10 canonical Markdown sections, WCAG 2.1 contrast auditing, and live CSS variable compilation.',
+    keywords: ['design.md', 'stitch', 'design system', 'tokens', 'wcag', 'contrast', 'typography', 'css variables', 'ui studio'],
+    editPath: 'docs/design-system.mdx',
+    sections: [
+      {
+        id: 'stitch-inspired-format',
+        heading: 'Google Stitch-inspired DESIGN.md format',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'DESIGN.md unifies human-readable craft guidelines and machine-parseable visual tokens in a single portable Markdown file. UI Studio reads DESIGN.md directly to style live previews, tint reusable component templates, guide Gemini web-app synthesis, and compile zero-dependency CSS variables into standalone HTML exports.',
+          },
+          {
+            type: 'callout',
+            title: 'Hybrid YAML + canonical Markdown',
+            body: 'YAML front matter supplies exact hex tokens, font stacks, radii, and motion timings for deterministic CSS variable compilation, while ten ordered Markdown sections describe hierarchy, surface cadence, component grammar, and strict anti-patterns for AI generation.',
+          },
+        ],
+      },
+      {
+        id: 'front-matter-and-sections',
+        heading: 'YAML front matter & 10 canonical sections',
+        blocks: [
+          {
+            type: 'code',
+            filename: 'DESIGN.md',
+            language: 'md',
+            code: `---
+name: UDR Monochrome Swiss
+version: "1.0"
+mood: Editorial, disciplined, Swiss technical clarity
+colors:
+  primary: "#171717"
+  onPrimary: "#ffffff"
+  surface: "#fafafa"
+  surfaceElevated: "#ffffff"
+  border: "#e5e5e5"
+  textPrimary: "#0a0a0a"
+  textMuted: "#525252"
+  accent: "#059669"
+  onAccent: "#ffffff"
+darkColors:
+  primary: "#ffffff"
+  onPrimary: "#0a0a0a"
+  surface: "#0a0a0a"
+  surfaceElevated: "#141414"
+  border: "#262626"
+  textPrimary: "#f5f5f5"
+  textMuted: "#a3a3a3"
+  accent: "#34d399"
+  onAccent: "#052e16"
+typography:
+  displayFont: "Plus Jakarta Sans"
+  bodyFont: "DM Sans"
+  monoFont: "JetBrains Mono"
+shape:
+  radiusCard: "12px"
+  radiusControl: "8px"
+spacing:
+  baseUnit: "4px"
+  containerMaxWidth: "1200px"
+  density: "balanced"
+---
+
+## 1. Overview
+## 2. Colors
+## 3. Typography
+## 4. Layout
+## 5. Elevation & Depth
+## 6. Shapes
+## 7. Motion & Micro-interaction
+## 8. Voice & Content Strategy
+## 9. Components
+## 10. Do's and Don'ts`,
+          },
+        ],
+      },
+      {
+        id: 'wcag-contrast-audit',
+        heading: 'Built-in WCAG 2.1 contrast auditing & presets',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Every edit to DESIGN.md validates six light and dark foreground/background pairs against WCAG 2.1 AA (>= 4.5:1) relative luminance ratios and checks canonical section coverage in real time.',
+          },
+          {
+            type: 'table',
+            headers: ['Preset', 'Visual Direction', 'Primary / Accent', 'Contrast Floor'],
+            rows: [
+              ['UDR Monochrome Swiss', 'Editorial neutral-950 architectural portal', '#171717 / #059669', 'WCAG AA (6/6 pairs)'],
+              ['Obsidian Telemetry Console', 'High-density dark-first infrastructure monitor', '#e2e8f0 / #38bdf8', 'WCAG AA (6/6 pairs)'],
+              ['Alabaster Financial Ledger', 'Warm stone editorial treasury and ledger UI', '#14532d / #b45309', 'WCAG AA (6/6 pairs)'],
+              ['Cobalt Precision Cloud', 'Crisp cloud control plane with electric cobalt accents', '#1d4ed8 / #0284c7', 'WCAG AA (6/6 pairs)'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'css-vars-and-ai-sync',
+        heading: 'CSS variable compilation & AI prompt injection',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              { lead: 'Live CSS token cascade', text: 'Compiles --udr-surface, --udr-surface-alt, --udr-text, --udr-primary, --udr-accent, --udr-font-display, and --udr-radius-* directly into preview iframes and HTML downloads.' },
+              { lead: 'Component library parity', text: 'Previews inside the Reusable Component Library automatically inherit the active DESIGN.md tokens so inserted sections match your theme.' },
+              { lead: 'Gemini prompt grounding', text: 'When generating an app in UI Studio, the compacted YAML token contract and design rules are passed automatically to /api/studio/render.' },
+              { lead: 'Portable .md import & export', text: 'Import an existing Stitch-compatible DESIGN.md file or export yours at any time with full Undo history.' },
+            ],
           },
         ],
       },

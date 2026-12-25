@@ -21,6 +21,15 @@ export function getPageSeoMeta(
     cliCommandName?: string;
   },
 ): SeoMeta {
+  if (route.view === 'studio') {
+    return {
+      title: `UI Studio | ${PORTAL_NAME}`,
+      description:
+        'Render ideas into lightweight, zero-CDN web apps in seconds with live preview, atomic CSS JIT compilation, React TSX export, and streaming AI refinement.',
+      canonicalHash: '#/studio',
+    };
+  }
+
   if (route.view === 'cli') {
     if (route.cliCommand && context?.cliCommandName) {
       return {

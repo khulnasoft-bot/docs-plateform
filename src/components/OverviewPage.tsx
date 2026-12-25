@@ -796,8 +796,15 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('rest-api')}
+                onClick={() => onNavigate('studio')}
                 className="rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 whitespace-nowrap dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+              >
+                Open UI Studio
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('rest-api')}
+                className="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-800 dark:bg-[#141414] dark:text-neutral-100 dark:hover:bg-neutral-800"
               >
                 Explore REST API
               </button>

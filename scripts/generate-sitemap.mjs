@@ -80,6 +80,7 @@ const cliHashes = extractCliCommandIds(cliSource).map((id) => ({
 
 const routes = [
   { hash: '#/', priority: '1.0' },
+  { hash: '#/studio', priority: '0.9' },
   { hash: '#/integrations', priority: '0.8' },
   { hash: '#/benchmarks', priority: '0.8' },
   { hash: '#/deploy', priority: '0.8' },

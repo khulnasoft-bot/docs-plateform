@@ -1,4 +1,4 @@
-export type TopRoute = 'overview' | 'docs' | 'rest-api' | 'cli' | 'integrations' | 'benchmarks' | 'deploy';
+export type TopRoute = 'overview' | 'studio' | 'docs' | 'rest-api' | 'cli' | 'integrations' | 'benchmarks' | 'deploy';
 
 export interface ParsedRoute {
   view: TopRoute;
@@ -56,6 +56,9 @@ export function parseHashRoute(hash: string): ParsedRoute {
   }
 
   const head = segments[0];
+  if (head === 'studio') {
+    return { view: 'studio', docSlug: 'getting-started', sectionId: sectionPart };
+  }
   if (head === 'docs') {
     const docSlug = segments.slice(1).join('/') || 'getting-started';
     return { view: 'docs', docSlug, sectionId: sectionPart };
